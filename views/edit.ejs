@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div class="brand">
+                <h1>Edit Post</h1>
+            </div>
+            <nav class="nav-actions"><a class="button" href="/">All Posts</a></nav>
+        </header>
+
+        <div class="card-form">
+            <div class="muted">Post id: <%= post.id %>
+            </div>
+            <div class="muted">Username: @<%= post.username %>
+            </div>
+
+            <form method="post" action="/posts/<%= post.id %>?_method=PATCH">
+                <label for="content">Content</label>
+                <textarea id="content" name="content"><%= post.content %></textarea>
+                <div class="actions">
+                    <button class="primary">Submit</button>
+                    <a class="link" href="/">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
